@@ -1,0 +1,32 @@
+.pc-label, .pg-label { display: block; margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+.pc-text { box-sizing: border-box; width: 100%; padding: 10px 12px; font: inherit; font-size: 17px; line-height: 1.5; color: var(--fg); background: var(--sunk); border: 1px solid var(--line-strong); border-radius: 10px; resize: vertical; }
+.pc-examples { margin: 8px 0 14px; }
+.pc-count { margin: 10px 0 8px; font-size: 16px; }
+.pc-pieces { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; max-height: 340px; overflow-y: auto; }
+.pc-piece { display: grid; justify-items: center; margin: 0; padding: 5px 7px; max-width: 100%; border: 1px solid var(--line-strong); border-radius: 8px; }
+.pc-piece.c0 { background: var(--accent-soft); }
+.pc-piece.c1 { background: var(--heat-soft); }
+.pc-piece.c2 { background: var(--ok-soft); }
+.pc-piece.c3 { background: var(--warn-soft); }
+.pc-t { font-size: 18px; white-space: pre; }
+.pc-n { font-family: var(--mono); font-size: 11.5px; color: var(--fg); text-align: center; overflow-wrap: anywhere; }
+.pc-numbers { margin: 0; padding: 12px 14px; max-height: 340px; overflow-y: auto; font-family: var(--mono); font-size: 16px; line-height: 1.8; background: var(--sunk); border-radius: 10px; overflow-wrap: anywhere; }
+.pc-note { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+
+.pg-next { margin: 0 0 10px; min-height: 3.2em; }
+.pg-go { font-weight: 600; }
+.pg-stats { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 12px 0; }
+.pg-stats div { display: flex; gap: 8px; align-items: baseline; }
+.pg-stats dt { font-size: 13px; color: var(--muted); }
+.pg-stats dd { margin: 0; font-family: var(--display); font-size: 24px; color: var(--accent); }
+.pg-words { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 12px; }
+.pg-words li { display: flex; align-items: center; gap: 8px; margin: 0; }
+.pg-bricks { display: inline-flex; flex-wrap: nowrap; gap: 2px; }
+.pg-brick { padding: 2px; text-align: center; font-family: var(--mono); font-size: 14px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--surface); }
+.pg-brick.glued { background: var(--accent-soft); border-color: var(--accent); }
+.pg-brick.new { background: var(--warn-soft); border: 2px solid var(--warn); }
+.pg-times { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.pg-unseen { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line-strong); }
+.pg-result { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; }
+
+.widget[data-widget='pieces-cutter'] .btn, .widget[data-widget='pieces-glue'] .btn { min-height: 40px; }

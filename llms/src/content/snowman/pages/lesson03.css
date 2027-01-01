@@ -1,0 +1,47 @@
+.map-status { margin: 0 0 8px; font-size: 15px; min-height: 3.2em; }
+#map-place .map-status { min-height: 4.6em; }
+.map-aha { display: block; }
+.map-near { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; }
+.map-near li { margin: 0; }
+.map-near .btn { min-height: 40px; }
+.map-stage { position: relative; margin: 8px 0; box-shadow: 0 0 0 1px var(--line); border-radius: var(--radius); background: var(--sunk); }
+.map-stage svg { display: block; cursor: pointer; font-family: var(--mono); }
+.map-dot { fill: var(--muted); opacity: 0.6; }
+.map-dot.lit { fill: var(--accent); opacity: 1; }
+.map-dot.kind { fill: var(--kind); opacity: 0.95; }
+.map-dot.kind.hollow { fill: none; stroke: var(--kind); stroke-width: 1.8; }
+.map-dot.kind.lit { stroke: var(--fg); stroke-width: 1.5; }
+.map-dot.kind.faded { opacity: 0.12; }
+.animals { --kind: var(--kind-animals); }
+.food { --kind: var(--kind-food); }
+.weather { --kind: var(--kind-weather); }
+.places { --kind: var(--kind-places); }
+.things { --kind: var(--kind-things); }
+.actions { --kind: var(--kind-actions); }
+.describing { --kind: var(--kind-describing); }
+.map-label.kind rect { stroke: var(--kind); stroke-width: 2.5; }
+.map-label.kind text { font-weight: 600; }
+.map-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; padding: 0; font-size: 13px; }
+.map-legend li { margin: 0; }
+.map-legend .btn, .map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.map-legend span { margin-right: 8px; }
+.map-note { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.map-link { stroke: var(--accent); stroke-width: 1.2; opacity: 0.55; }
+.map-label rect { fill: var(--surface); stroke: var(--line-strong); }
+.map-label text { fill: var(--fg); text-anchor: middle; dominant-baseline: central; }
+.map-label line { stroke: var(--line-strong); }
+.map-label.self rect, .map-label.near rect { stroke: var(--accent); stroke-width: 1.5; }
+.map-label.self text { font-weight: 600; }
+.map-label.pin rect { fill: var(--heat-soft); stroke: var(--heat); stroke-width: 2; }
+.map-label.pin text { font-weight: 600; }
+.map-label { pointer-events: none; }
+.map-pin { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: grab; touch-action: none; }
+.map-pin::after { content: ''; position: absolute; left: 15px; top: 15px; width: 8px; height: 8px; border: 3px solid var(--heat); border-radius: 50%; background: var(--surface); }
+.map-pin:focus-visible { outline: none; box-shadow: none; }
+.map-pin:focus-visible::after { box-shadow: var(--focus-ring); }
+.map-pick { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin: 8px 0; font-size: 14px; }
+.map-pick select { min-height: 40px; max-width: 100%; font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: 4px 8px; }
+.map-gaps { list-style: none; padding: 12px 16px; max-width: 68ch; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.map-gaps li { margin: 4px 0; }
+.map-gaps .blank { display: inline-block; min-width: 3.5em; border-bottom: 2px solid var(--accent); }
+.widget[data-widget='map-explore'] .btn, .widget[data-widget='map-place'] .btn { min-height: 40px; }
