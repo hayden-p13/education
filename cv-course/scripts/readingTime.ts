@@ -1,15 +1,18 @@
 // Reading-time estimate for a lesson page, computed at build time from the page source.
-// The same file lives in every course (hpc-course, cv-course, linear-algebra); keep the copies identical.
+// The same file lives in every course; keep the copies identical.
 //
 // Rule (documented in the root AGENTS.md):
 //   minutes = prose words / 200 + 2.5 per interactive widget + 1 per code block, rounded to the nearest minute.
 // - Prose is every word the page shows as text: JSX text, plus string props of components (titles, captions,
-//   "why" lines). Code blocks (<Code>) are not prose; they cost a flat minute each. Inline math (<M>) counts as one
+//   "why" lines). Code blocks (<Code>) are not prose; they cost a flat minute each. A runnable step (<PyStep>, linear-algebra only)
+//   is one code block too (1 minute); its JSX children, the "predict first" prompt, are prose. Inline math (<M>) counts as one
 //   word and a display equation (<Math>) as ten. Inline SVG and the inside of widgets are not prose.
 // - An interactive widget is any lesson component that renders the shared <Widget> frame or animation <Controls>, or
 //   keeps state (useState, useSweep, useAnimation), found by following the page's imports. A static figure (a <Fig>, an inline
 //   <svg>, or an imported non-interactive lesson component) adds only its caption, as prose. Figures are counted
 //   and reported, but carry no time of their own.
+// - The closed "Peek under the hood" fold of a Ms. Snowman lesson (<Peek>) is optional and is not counted.
+// - src/track holds building blocks like src/components: their text counts as prose.
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { parseAst } from 'rolldown/parseAst'
@@ -69,6 +72,9 @@ function jsxName(n: Node): string {
   if (name.type === 'JSXMemberExpression') return `${jsxName({ type: 'x', openingElement: { type: 'o', name: name.object as Node } })}.${(name.property as Node).name as string}`
   return ''
 }
+
+/** Shared building blocks, as opposed to a lesson's own widgets and figures. */
+const SHARED = /[\\/]src[\\/](components|track)[\\/]/
 
 type Binding = { kind: 'local'; node: Node } | { kind: 'import'; file: string; name: string }
 
@@ -131,7 +137,7 @@ function rendersWidget(file: string, name: string, depth = 0): boolean {
   const b = bindings(file).get(name.split('.')[0])
   if (b && depth < 8) {
     // Shared UI components (src/components) are building blocks, not widgets: only their markers count.
-    if (b.kind === 'import') result = /[\\/]src[\\/]components[\\/]/.test(b.file) ? WIDGET_MARKERS.has(name) : rendersWidget(b.file, b.name, depth + 1)
+    if (b.kind === 'import') result = SHARED.test(b.file) ? WIDGET_MARKERS.has(name) : rendersWidget(b.file, b.name, depth + 1)
     else {
       const stack = [b.node]
       while (stack.length && !result) {
@@ -153,7 +159,7 @@ function rendersWidget(file: string, name: string, depth = 0): boolean {
 function isContentComponent(file: string, tag: string): boolean {
   if (!/^[A-Z]/.test(tag)) return false
   const b = bindings(file).get(tag.split('.')[0])
-  return !!b && b.kind === 'import' && !/[\\/]src[\\/]components[\\/]/.test(b.file)
+  return !!b && b.kind === 'import' && !SHARED.test(b.file)
 }
 
 const countWords = (s: string): number => (s.match(/[A-Za-z0-9À-ɏ]+(?:['’.,-][A-Za-z0-9]+)*/g) ?? []).length
@@ -161,6 +167,9 @@ const countWords = (s: string): number => (s.match(/[A-Za-z0-9À-ɏ]+(?:['’.,-
 // Props that hold markup or identifiers, never prose.
 const NON_PROSE_PROPS = new Set(['className', 'id', 'to', 'href', 'src', 'lang', 'file', 'key', 'style', 'd', 'viewBox', 'points', 'transform', 'fill', 'stroke', 'mode', 'variant', 'kind', 'size', 'tone', 'width', 'height', 'role', 'aria-hidden'])
 const CODE_TAGS = new Set(['Code'])
+const SKIPPED_TAGS = new Set(['Peek'])
+// A runnable step counts as one code block, but its children (the predict prompt) are prose.
+const STEP_TAGS = new Set(['PyStep'])
 const FIGURE_TAGS = new Set(['Fig'])
 const INLINE_MATH = new Set(['M'])
 const DISPLAY_MATH = new Set(['Math'])
@@ -213,8 +222,14 @@ export function estimatePage(file: string): PageEstimate {
       }
       case 'JSXElement': {
         const tag = jsxName(n)
+        if (SKIPPED_TAGS.has(tag)) return
         if (CODE_TAGS.has(tag)) {
           codeBlocks++
+          return
+        }
+        if (STEP_TAGS.has(tag)) {
+          codeBlocks++
+          for (const c of n.children as Node[]) visit(c, true)
           return
         }
         if (INLINE_MATH.has(tag)) {

@@ -1,0 +1,40 @@
+/* Ms. Snowman lesson 03. The pad is paper and ink, drawn with theme tokens. */
+.l3-toy { margin: 0 0 10px; font-size: 14px; padding: 8px 12px; border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+.sm .l3-row { flex-wrap: wrap; margin: 0 0 10px; }
+.l3-lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 8px; }
+@media (max-width: 720px) { .l3-lab { grid-template-columns: minmax(0, 1fr); } }
+.l3-pad { touch-action: none; cursor: crosshair; user-select: none; max-width: 384px; margin: 0 0 8px; }
+.l3-pad:focus-visible { box-shadow: var(--focus-ring); }
+.l3-pad svg, .l3-maps svg { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); }
+.l3-paper { fill: var(--surface); }
+.l3-ink { fill: var(--fg); }
+.l3-faint { fill: var(--muted); fill-opacity: 0.35; }
+.l3-hit { fill: var(--accent); }
+.l3-ring { fill: none; stroke: var(--accent); stroke-width: 0.35; }
+.l3-cursor { fill: none; stroke: var(--warn); stroke-width: 0.3; }
+.l3-cover { fill: var(--muted); stroke: var(--warn); stroke-width: 0.3; }
+.l3-parked { fill-opacity: 0.45; stroke-dasharray: 1 0.6; }
+.sm .l3-k { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.sm .l3-hint { margin: 0; font-size: 13px; color: var(--muted); }
+.sm .l3-limit { margin: 0 0 8px; }
+.sm ul.l3-bars, .sm ul.l3-parts { list-style: none; margin: 0 0 10px; padding: 0; }
+.sm .l3-bars li { display: grid; grid-template-columns: 56px minmax(0, 1fr) 28px; gap: 8px; align-items: center; margin: 0 0 6px; }
+.l3-bars .l3-name { font-size: 15px; }
+.l3-bars b { font-family: var(--mono); text-align: right; }
+.l3-track { position: relative; height: 16px; background: var(--sunk); border: 1px solid var(--line); border-radius: 4px; }
+.l3-fill { position: absolute; inset: 0 auto 0 0; background: var(--muted); border-radius: 3px; }
+.l3-top .l3-fill { background: var(--accent); }
+.l3-top .l3-name { font-weight: 700; }
+.l3-before { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--fg); }
+.sm .l3-says { margin: 0 0 10px; min-height: 3em; font-size: 16px; }
+.sm .l3-parts li { font-size: 14px; color: var(--muted); margin: 0 0 2px; }
+.sm .l3-parts li.l3-found { color: var(--fg); }
+.l3-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.l3-maps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 720px) { .l3-maps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sm .l3-maps figcaption { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.l3-mini { display: grid; gap: 1px; justify-content: center; }
+.l3-mini i { display: grid; place-items: center; width: 10px; height: 10px; background: var(--sunk); font: 600 10px/1 var(--mono); font-style: normal; }
+.l3-mini .l3-plus { color: var(--accent); }
+.l3-mini .l3-minus { color: var(--heat); }
+.sm .l3-maps figure { margin: 0; min-width: 0; }

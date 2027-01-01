@@ -9,6 +9,7 @@ import { findLaRoute, laHref } from '../content/laRoutes'
 import { progressStore, useProgress } from './progress'
 import { READING_RULE } from '../content/readingTime'
 import { useEffect } from 'react'
+import { SimplerVersion } from '../track/SimplerVersion'
 
 function Crumbs({ entry }: { entry: RouteEntry }) {
   const area = AREAS[entry.group]
@@ -198,6 +199,8 @@ export function PageShell({ entry }: { entry: RouteEntry }) {
             <Page />
           </Suspense>
         </div>
+
+        <SimplerVersion path={entry.path} />
 
         <UsedIn entry={entry} advanced={advancedMode} />
 

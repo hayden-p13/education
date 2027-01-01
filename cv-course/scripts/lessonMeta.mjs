@@ -11,7 +11,8 @@ export function lessonMeta(contentDir = 'src/content') {
   const upgradedRoutes = []
   for (const d of readdirSync(contentDir, { withFileTypes: true })) {
     const file = join(contentDir, d.name, 'index.ts')
-    if (!d.isDirectory() || !existsSync(file)) continue
+    // Ms. Snowman lessons are a separate track and never count towards the home page numbers.
+    if (!d.isDirectory() || d.name === 'snowman' || !existsSync(file)) continue
     for (const block of readFileSync(file, 'utf8').split(/\n  \{/)) {
       const path = block.match(/^\s*path:\s*["'](\/[^"']+)["']/)?.[1]
       if (!path) continue

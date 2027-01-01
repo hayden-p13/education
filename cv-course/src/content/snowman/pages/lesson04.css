@@ -1,0 +1,34 @@
+/* Ms. Snowman lesson 04. Theme tokens, except the drawings, whose colors are picture data. */
+.sm .l4-do { margin: 0 0 8px; font-size: 14.5px; }
+.sm .l4-toy { margin: 0 0 10px; font-size: 14px; padding: 8px 12px; border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+.l4-mug, .l4-shelf { max-width: 560px; margin-bottom: 10px; }
+.l4-pad, .l4-pic { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); }
+.l4-pad { touch-action: none; cursor: crosshair; user-select: none; }
+.l4-pad:focus-visible { box-shadow: var(--focus-ring); }
+/* a light wall in both themes, so the drawings and frames keep their contrast */
+.l4-wall { fill: #eef0f2; }
+.l4-halo { fill: none; stroke: #fff; stroke-width: 3.5; }
+.l4-yours, .l4-kept { fill: none; stroke: #111; stroke-width: 1.6; }
+.l4-marked { fill: none; stroke: #b3261e; stroke-width: 2; stroke-dasharray: 6 4; }
+.l4-shared { fill: #ffd400; fill-opacity: 0.22; }
+.l4-dropped { fill: none; stroke: #111; stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.75; }
+.l4-badge rect { fill: #111; }
+.l4-badge text, .l4-nobox text { font: 700 10px var(--mono); text-anchor: middle; fill: #fff; }
+.l4-nobox rect { fill: #b3261e; }
+.l4-nobox path { stroke: #b3261e; stroke-width: 2; stroke-dasharray: 3 2; }
+.sm .l4-readout { margin: 8px 0 2px; font-size: 16px; }
+.l4-readout b, .l4-count b { font-family: var(--display); font-size: 24px; }
+.sm .l4-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; margin: 0 0 6px; font-size: 16px; }
+.sm .l4-key { margin: 4px 0 0; font-size: 13px; color: var(--muted); min-height: 2.6em; }
+.l4-swatch { display: inline-block; width: 14px; height: 10px; margin: 0 4px 0 8px; border: 2px solid var(--fg); }
+.l4-swatch:first-child { margin-left: 0; }
+.l4-swatch-marked { border: 2px dashed #b3261e; }
+.l4-swatch-shared { border: 0; background: #ffd400; }
+.l4-swatch-dropped { border: 1px dashed var(--fg); }
+.l4-slider { max-width: 560px; }
+.sm .l4-slider label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.l4-slider input { width: 100%; accent-color: var(--accent); height: 28px; }
+.l4-ends { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
+.l4-ends b { font-family: var(--mono); color: var(--fg); }
+.sm .l4-result { margin-top: 10px; min-height: 5.5em; }
+.sm .l4-result p { margin: 0 0 4px; font-size: 15px; }

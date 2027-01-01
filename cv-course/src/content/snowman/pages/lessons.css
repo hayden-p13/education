@@ -1,0 +1,71 @@
+/* Ms. Snowman lessons. Theme tokens only, except the grays of the photos, which are the data. */
+.sm .placeholder { border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: 10px 14px; }
+.sm .px { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); }
+.sm figure { margin: 0; min-width: 0; }
+.sm figure.solo { max-width: 520px; margin: 20px 0; }
+.sm figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.px-ground { fill: var(--surface); }
+.px-plus { fill: var(--accent); }
+.px-minus { fill: var(--heat); }
+.px-faint { opacity: 0.22; }
+.sm .loupe { display: none; margin: 0 0 8px; }
+.loupe b { font-family: var(--mono); font-size: 16px; color: var(--fg); }
+
+.stencil-lab { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 720px) {
+  .stencil-lab { grid-template-columns: minmax(0, 1fr); }
+  .sm .loupe { display: block; }
+}
+.pad { touch-action: none; cursor: grab; user-select: none; }
+.pad:active { cursor: grabbing; }
+.pad:focus-visible { box-shadow: var(--focus-ring); }
+.stencil-minus { fill: var(--heat); fill-opacity: 0.45; }
+.stencil-plus { fill: var(--accent); fill-opacity: 0.45; }
+.stencil-halo, .stencil-edge { fill: none; vector-effect: non-scaling-stroke; }
+.stencil-halo { stroke: var(--surface); stroke-width: 6; }
+.stencil-edge { stroke: var(--warn); stroke-width: 3; }
+.sm .jumps { flex-wrap: wrap; margin-top: 8px; }
+
+.sm .under-k, .sm .lab-label { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+.nine { display: grid; grid-template-columns: repeat(3, 52px); gap: 3px; margin-bottom: 8px; }
+.nine .cell { position: relative; display: grid; place-items: center; height: 44px; font-family: var(--mono); font-size: 15px; border: 2px solid var(--line-strong); border-radius: 4px; }
+.nine .cell-0 { border-color: var(--heat); }
+.nine .cell-2 { border-color: var(--accent); }
+.nine i { position: absolute; top: 0; left: 3px; font-style: normal; font-size: 12px; font-weight: 600; }
+.sm .sum p { margin: 0 0 3px; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.sum .side { display: inline-block; min-width: 56px; font-weight: 600; }
+.side-plus { color: var(--accent); }
+.side-minus { color: var(--heat); }
+.sum .response b { font-family: var(--display); font-size: 26px; }
+.sm .sum .meaning { color: var(--muted); min-height: 3em; }
+
+.sm .guess { margin: 14px 0; padding: 10px 14px; background: var(--sunk); border-radius: var(--radius); }
+.sm .guess p { margin: 0 0 8px; font-size: 15px; }
+.sm .guess .guess-a { margin: 8px 0 0; }
+.sm .guess .guess-a:empty { margin: 0; }
+.sm .guess .btnrow { flex-wrap: wrap; }
+.sm .everywhere { margin-top: 18px; }
+.map-wrap { position: relative; max-width: 520px; margin-top: 10px; }
+.sm .map-hint { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 12px; text-align: center; pointer-events: none; }
+.map-hint span { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: 8px 12px; font-size: 15px; font-weight: 600; }
+.sm .map-key, .sm .map-note { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.sm .everywhere .map-note { font-size: 15px; color: var(--fg); min-height: 3em; }
+.key { display: inline-block; width: 12px; height: 12px; margin: 0 4px 0 8px; vertical-align: -1px; border-radius: 2px; }
+.key:first-child { margin-left: 0; }
+.key-plus { background: var(--accent); }
+.key-minus { background: var(--heat); }
+
+.sten-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.sten-btn { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; font-size: 14px; cursor: pointer; }
+.sten-btn.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.mini { display: grid; grid-template-columns: repeat(3, 14px); gap: 1px; }
+.mini i { display: grid; place-items: center; height: 14px; background: var(--sunk); font: 600 12px/1 var(--mono); font-style: normal; }
+.mini i.plus { color: var(--accent); }
+.mini i.minus { color: var(--heat); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+@media (max-width: 560px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.strengths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; max-width: 520px; }
+.strengths div { border: 1px solid var(--line); border-radius: 8px; background: var(--sunk); padding: 4px 8px; }
+.strengths dt { font-size: 12px; color: var(--muted); }
+.strengths dd { margin: 0; font-family: var(--mono); font-size: 20px; font-weight: 600; }
+.sm .lab-note { min-height: 4.5em; margin: 0; font-size: 15px; }

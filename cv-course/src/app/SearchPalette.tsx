@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { visibleTerms } from '../content/glossary'
 import { visibleEntries } from '../content/registry'
 import { useAdvancedMode } from './advancedMode'
 import { buildIndex, search, type SearchItem } from './searchIndex'
+import { inTrack } from './track'
+import { buildTrackIndex } from './trackSearch'
 
 export function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
   return open ? <PaletteBody onClose={onClose} /> : null
@@ -11,7 +13,9 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
 
 function PaletteBody({ onClose }: { onClose: () => void }) {
   const [advancedMode] = useAdvancedMode()
-  const index = useMemo(() => buildIndex(visibleEntries(advancedMode), visibleTerms(advancedMode)), [advancedMode])
+  const { pathname, hash } = useLocation()
+  const snowman = inTrack(pathname, hash)
+  const index = useMemo(() => (snowman ? buildTrackIndex() : buildIndex(visibleEntries(advancedMode), visibleTerms(advancedMode))), [snowman, advancedMode])
   const [q, setQ] = useState('')
   const [active, setActive] = useState(0)
   const listRef = useRef<HTMLUListElement>(null)
@@ -49,7 +53,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="palette-backdrop" onMouseDown={onClose}>
-      <div className="palette" role="dialog" aria-modal="true" aria-label="Search the course" onMouseDown={(e) => e.stopPropagation()} onKeyDown={onKey}>
+      <div className="palette" role="dialog" aria-modal="true" aria-label={snowman ? 'Search the lessons' : 'Search the course'} onMouseDown={(e) => e.stopPropagation()} onKeyDown={onKey}>
         <div className="palette-input">
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
             <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.7" />
@@ -62,7 +66,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
               setQ(e.target.value)
               setActive(0)
             }}
-            placeholder="Search modules, sections and terms"
+            placeholder={snowman ? 'Search lessons, sections and words' : 'Search modules, sections and terms'}
             role="combobox"
             aria-expanded="true"
             aria-controls="palette-list"

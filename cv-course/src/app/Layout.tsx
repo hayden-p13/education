@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { ScrollManager } from './ScrollManager'
 import { SearchPalette } from './SearchPalette'
 import { Sidebar } from './Sidebar'
 import { TopBar } from './TopBar'
 import { useMediaQuery } from './useMediaQuery'
 import { useTheme } from './theme'
+import { TrackSidebar } from '../track/TrackSidebar'
+import { inTrack } from './track'
 
 const COLLAPSE_KEY = 'cv-course-sidebar-collapsed'
 
@@ -23,7 +25,8 @@ export function Layout() {
   const [collapsed, setCollapsed] = useState(readCollapsed)
   const [drawerAt, setDrawerAt] = useState<string | null>(null)
   const [searchOpen, setSearchOpen] = useState(false)
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
+  const snowman = inTrack(pathname, hash)
   const drawer = drawerAt === pathname // closes automatically on navigation
 
   useEffect(() => {
@@ -58,7 +61,30 @@ export function Layout() {
       <a className="skip" href="#main">Skip to content</a>
       <TopBar theme={theme} onToggleTheme={toggleTheme} onToggleSidebar={toggleSidebar} sidebarOpen={sidebarOpen} onSearch={() => setSearchOpen(true)} />
       <aside id="sidebar" className="sidebar" aria-hidden={!sidebarOpen} inert={!sidebarOpen}>
-        <Sidebar onNavigate={closeDrawer} />
+        {snowman ? (
+          <TrackSidebar
+            onNavigate={closeDrawer}
+            brand={
+              <Link to="/snowman" className="brand" onClick={closeDrawer}>
+                <span>
+                  <span className="brand-name">Pixels to Worlds</span>
+                  <span className="brand-sub">Ms. Snowman</span>
+                </span>
+              </Link>
+            }
+          >
+            <p className="group-h">Reference</p>
+            <ul className="deeps">
+              <li>
+                <NavLink to={{ pathname: '/glossary', hash: 'sm-response' }} className="nav-item nav-ref" onClick={closeDrawer}>
+                  <span className="t">Words</span>
+                </NavLink>
+              </li>
+            </ul>
+          </TrackSidebar>
+        ) : (
+          <Sidebar onNavigate={closeDrawer} />
+        )}
       </aside>
       <div className="scrim" onClick={closeDrawer} aria-hidden="true" />
       <main id="main" className="main" tabIndex={-1}>

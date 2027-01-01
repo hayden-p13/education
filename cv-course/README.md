@@ -24,5 +24,5 @@ Press Cmd/Ctrl+K to search modules and sections.
 All targets need a single-page-app fallback to `index.html`.
 - **Vercel**: import the repo. `vercel.json` has the rewrite. Build `npm run build`, output `dist`.
 - **Netlify**: build `npm run build`, publish `dist`. `public/_redirects` handles the fallback.
-- **GitHub Pages**: this course is built as part of the `education` monorepo at `https://hayden-p01.github.io/education/cv-course/` once its status in `courses.json` is `live`. The root `scripts/build-site.mjs` builds it with `VITE_BASE=/education/cv-course/`. See the root `README.md`.
+- **GitHub Pages**: this course is built as part of the `education` monorepo at `https://hayden-p13.github.io/education/cv-course/` once its status in `courses.json` is `live`. The root `scripts/build-site.mjs` builds it with `VITE_BASE=/education/cv-course/`. See the root `README.md`.
   Pages has no SPA rewrite, so `scripts/postbuild.mjs` writes one copy of `index.html` per route (`dist/<route>.html` and `dist/<route>/index.html`) and a `dist/404.html`. Routes are read from `path: "..."` in `src/content/*/index.ts` and `src/app/App.tsx`, so new routes are picked up automatically.

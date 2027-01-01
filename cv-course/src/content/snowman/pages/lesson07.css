@@ -1,0 +1,25 @@
+/* Lesson 07. UI colors are theme tokens; the frames sit on the pictures, so they carry a white halo. */
+.l7 { max-width: 520px; }
+.sm .l7-view { margin: 8px 0; }
+.l7-view svg { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); border-radius: 6px; }
+.l7-pickable { cursor: crosshair; }
+.l7-ghost { fill: none; stroke: #222; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.l7-arrow { fill: none; stroke: #b3261e; stroke-width: 2.5; }
+.l7-row { stroke: #b3261e; stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.8; }
+.l7-frame, .l7-band { fill: none; stroke: #b3261e; stroke-width: 2.5; }
+.l7-band { fill: rgb(242 183 5 / 0.35); }
+.l7-halo { stroke: #fff; stroke-width: 5; fill: none; }
+.l7-slider { display: block; margin: 10px 0; font-size: 15px; }
+.l7-slider > span { display: block; }
+.l7-slider .l7-ends { display: flex; align-items: center; gap: 8px; }
+.l7-ends input { flex: 1; min-width: 0; height: 32px; accent-color: var(--accent); }
+.l7-ends i { font-style: normal; font-size: 13px; color: var(--muted); }
+.sm .l7-note { font-size: 13px; color: var(--muted); margin: 4px 0; }
+.sm .l7-read { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 8px 0; }
+.sm .l7-btns { flex-wrap: wrap; margin: 8px 0; }
+.l7-btns .btn.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.sm .l7-answer { margin: 8px 0; min-height: 4.6em; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); font-size: 15px; }
+.sm .l7-lost { border-color: var(--warn); }
+.l7-facts { margin: 12px 0 0; font-size: 15px; }
+.l7-facts dt { font-weight: 600; }
+.l7-facts dd { margin: 0 0 10px; min-height: 3.2em; }

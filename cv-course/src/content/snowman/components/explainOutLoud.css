@@ -1,0 +1,5 @@
+.explain { margin: 20px 0; max-width: 68ch; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); padding: 4px 18px 10px; }
+.explain h4 { margin: 16px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.explain p { margin: 0 0 10px; }
+.explain .explain-q, .explain .explain-remember { font-weight: 600; }
+.explain .explain-q { margin-bottom: 2px; }

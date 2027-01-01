@@ -1,0 +1,23 @@
+/* Lesson 01. Theme tokens only, except the grays and colors of the pictures, which are the data. */
+.l01-views, .l01-jumps { flex-wrap: wrap; margin-bottom: 10px; }
+.l01-jumps { margin: 8px 0 0; }
+
+.l01-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; max-width: 376px; margin-bottom: 12px; }
+.l01-cell { aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--surface); color: var(--fg); font-family: var(--mono); font-size: 14px; cursor: pointer; }
+.l01-cell.is-picked { outline: 3px solid var(--warn); outline-offset: -1px; position: relative; }
+.l01-edit { margin-bottom: 6px; }
+.sm .l01-note { font-size: 15px; margin: 8px 0 0; min-height: 3em; }
+
+.l01-pair { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 640px) { .l01-pair { grid-template-columns: minmax(0, 1fr); } }
+.l01-pic { display: block; width: 100%; max-width: 420px; height: auto; border: 1px solid var(--line-strong); cursor: crosshair; }
+.l01-pad:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.l01-halo, .l01-mark { vector-effect: non-scaling-stroke; }
+.l01-halo { stroke: var(--surface); stroke-width: 6; }
+.l01-mark { stroke: var(--warn); stroke-width: 3; }
+.sm .l01-k { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.l01-patch { display: grid; grid-template-columns: repeat(4, 48px); gap: 3px; }
+.l01-patch span { display: grid; place-items: center; height: 40px; border: 1px solid var(--line-strong); border-radius: 4px; font-family: var(--mono); font-size: 14px; }
+.l01-chosen { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+.l01-swatch { flex: none; width: 48px; height: 48px; border: 2px solid var(--line-strong); border-radius: 6px; }
+.l01-mix { flex-direction: column; align-items: flex-start; gap: 8px; }

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { GLOSSARY, visibleTerms, type GlossaryTerm } from '../content/glossary'
 import { findEntry } from '../content/registry'
 import { useAdvancedMode } from './advancedMode'
+import { inTrack, plainWords } from './track'
 
 const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
 
@@ -34,7 +35,33 @@ function Entry({ t }: { t: GlossaryTerm }) {
   )
 }
 
+/** The plain words of the Ms. Snowman lessons: shown instead of the full glossary when a lesson links to one. */
+function PlainWords() {
+  return (
+    <div className="page">
+      <article className="page-main glossary">
+        <p className="eyebrow">Ms. Snowman</p>
+        <h1>Words</h1>
+        <p className="lede">Every new word of the lessons, in plain language. The full course has its own, longer glossary.</p>
+        <dl>
+          {[...plainWords].sort((a, b) => a.term.localeCompare(b.term)).map((w) => (
+            <div className="gl-entry" id={w.id} key={w.id}>
+              <dt>{w.term}</dt>
+              <dd>{w.def}.</dd>
+            </div>
+          ))}
+        </dl>
+      </article>
+    </div>
+  )
+}
+
 export function Glossary() {
+  const location = useLocation()
+  return inTrack(location.pathname, location.hash) ? <PlainWords /> : <FullGlossary />
+}
+
+function FullGlossary() {
   const [advancedMode, setAdvancedMode] = useAdvancedMode()
   const { hash } = useLocation()
   const [q, setQ] = useState('')

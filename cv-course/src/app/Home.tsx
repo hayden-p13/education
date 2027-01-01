@@ -50,6 +50,17 @@ export function Home() {
         </div>
       </section>
 
+      <section className="continue" aria-label="Ms. Snowman, the beginner track">
+        <div>
+          <p className="k">New to all this?</p>
+          <p className="ct">Ms. Snowman</p>
+          <p className="cg">The same questions in everyday words, with things to drag and try. No programming or math needed.</p>
+        </div>
+        <div className="continue-actions">
+          <Link to="/snowman" className="ghost">Open Ms. Snowman</Link>
+        </div>
+      </section>
+
       <section aria-labelledby="map-h">
         <div className="sec-head">
           <h2 id="map-h">Course map</h2>

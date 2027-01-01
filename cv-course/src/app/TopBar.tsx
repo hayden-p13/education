@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { visibleEntries } from '../content/registry'
 import { useAdvancedMode } from './advancedMode'
 import { ProgressRing } from './ProgressRing'
 import { countDone, progressStore, useProgress } from './progress'
 import type { Theme } from './theme'
+import { TrackSwitch } from '../track/TrackSwitch'
+import { useProgress as useTrackProgress } from '../track/progress'
+import { inTrack, track } from './track'
 
 type Props = {
   theme: Theme
@@ -19,7 +22,14 @@ const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigat
 export function TopBar({ theme, onToggleTheme, onToggleSidebar, sidebarOpen, onSearch }: Props) {
   const progress = useProgress()
   const [advancedMode, setAdvancedMode] = useAdvancedMode()
-  const { done, total } = countDone(progress, visibleEntries(advancedMode).map((e) => e.path))
+  const trackProgress = useTrackProgress(track.progress)
+  const { pathname, hash } = useLocation()
+  const snowman = inTrack(pathname, hash)
+  const home = snowman ? '/snowman' : '/'
+  // Each track counts and resets its own progress.
+  const { done, total } = snowman
+    ? countDone(trackProgress, track.entries.filter((e) => e.Component).map((e) => e.path))
+    : countDone(progress, visibleEntries(advancedMode).map((e) => e.path))
   const [menu, setMenu] = useState(false)
   const [confirm, setConfirm] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
@@ -45,10 +55,11 @@ export function TopBar({ theme, onToggleTheme, onToggleSidebar, sidebarOpen, onS
           <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
         </svg>
       </button>
-      <Link to="/" className="top-brand">
+      <Link to={home} className="top-brand">
         Pixels to Worlds
       </Link>
       <div className="spacer" />
+      <TrackSwitch />
       <button type="button" className="search-btn" onClick={onSearch} aria-label="Search (command K)">
         <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
           <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.7" />
@@ -57,13 +68,15 @@ export function TopBar({ theme, onToggleTheme, onToggleSidebar, sidebarOpen, onS
         <span className="lbl">Search</span>
         <kbd>{isMac ? '⌘K' : 'Ctrl K'}</kbd>
       </button>
+      {!snowman && (
       <button type="button" className="adv-btn" aria-pressed={advancedMode} aria-label="Advanced mode" title={advancedMode ? 'Advanced mode is on' : 'Advanced mode is off'} onClick={() => setAdvancedMode(!advancedMode)}>
         <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
           <path d="M10 2.5l1.9 4.6 4.9.4-3.7 3.2 1.1 4.8L10 13l-4.2 2.5 1.1-4.8L3.2 7.5l4.9-.4z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
         </svg>
         <span className="lbl">Advanced</span>
       </button>
-      <Link to="/" className="ring-link" title={`${done} of ${total} pages done`}>
+      )}
+      <Link to={home} className="ring-link" title={`${done} of ${total} pages done`}>
         <ProgressRing done={done} total={total} label={`${done} of ${total} pages done`} />
         <span className="ring-txt">{done}/{total}</span>
       </Link>
@@ -90,14 +103,16 @@ export function TopBar({ theme, onToggleTheme, onToggleSidebar, sidebarOpen, onS
         {menu && (
           <div className="menu" role="menu">
             <p className="menu-h">Settings</p>
-            <label className="menu-switch">
-              <input type="checkbox" role="switch" checked={advancedMode} onChange={(e) => setAdvancedMode(e.target.checked)} />
-              <span className="sw-track" aria-hidden="true"><i /></span>
-              <span className="sw-txt">
-                <b>Advanced mode</b>
-                <small>Show the optional research-level pages and Go deeper notes.</small>
-              </span>
-            </label>
+            {!snowman && (
+              <label className="menu-switch">
+                <input type="checkbox" role="switch" checked={advancedMode} onChange={(e) => setAdvancedMode(e.target.checked)} />
+                <span className="sw-track" aria-hidden="true"><i /></span>
+                <span className="sw-txt">
+                  <b>Advanced mode</b>
+                  <small>Show the optional research-level pages and Go deeper notes.</small>
+                </span>
+              </label>
+            )}
             <p className="menu-note">Progress is saved in this browser only. {done} of {total} pages done.</p>
             {!confirm ? (
               <button type="button" role="menuitem" className="menu-item danger" onClick={() => setConfirm(true)}>
@@ -106,7 +121,7 @@ export function TopBar({ theme, onToggleTheme, onToggleSidebar, sidebarOpen, onS
             ) : (
               <div className="menu-confirm">
                 <span>Clear all progress?</span>
-                <button type="button" className="btn" onClick={() => { progressStore.reset(); setMenu(false); setConfirm(false) }}>
+                <button type="button" className="btn" onClick={() => { (snowman ? track.progress : progressStore).reset(); setMenu(false); setConfirm(false) }}>
                   Yes, reset
                 </button>
                 <button type="button" className="btn" onClick={() => setConfirm(false)}>

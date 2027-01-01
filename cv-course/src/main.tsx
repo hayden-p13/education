@@ -14,6 +14,7 @@ import './styles/base.css'
 import './styles/content.css'
 import './styles/figures.css'
 import './app/app.css'
+import './track/track.css'
 
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'

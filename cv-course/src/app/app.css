@@ -290,3 +290,12 @@
 /* ---------- reading time ---------- */
 .minutes { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line-strong); }
 .mc-min, .chapter .ct .mc-min { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+
+/* The Ms. Snowman switch joins an already full top bar on narrow screens. */
+.topbar .track-switch { flex-shrink: 0; }
+@media (max-width: 430px) {
+  .topbar { gap: 2px; padding-left: 6px; padding-right: 6px; }
+  .topbar .track-switch, .topbar .search-btn { margin-right: 0; }
+  .topbar .ring-link { padding: 0 2px; }
+}
+@media (max-width: 380px) { .topbar .ring-link { display: none; } }

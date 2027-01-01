@@ -1,0 +1,45 @@
+/* Ms. Snowman lesson 06. The colors inside the drawings are picture data; the rest uses theme tokens. */
+.sm .l6-k { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.sm .l6-says { margin: 8px 0 12px; min-height: 5.4em; font-size: 15px; }
+.sm .l6-says.hit { font-weight: 600; }
+.sm .l6-row { flex-wrap: wrap; margin-top: 8px; }
+.l6-window, .l6-photo { display: block; width: 100%; max-width: 440px; height: auto; border: 1px solid var(--line-strong); }
+.l6-sideview { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: ew-resize; user-select: none; }
+.l6-kitchen { display: block; width: 100%; max-width: 260px; height: auto; }
+.l6-slide { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
+.l6-ends { display: flex; align-items: center; gap: 10px; font-weight: 400; }
+.l6-ends input { flex: 1; min-width: 0; height: 32px; accent-color: var(--accent); }
+.l6-views { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 10px; }
+@media (max-width: 719px) { .l6-window { max-width: 300px; } }
+@media (min-width: 720px) { .l6-views { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; } }
+
+.l6-glass { fill: #cfe6f3; }
+.l6-face { fill: #e2533f; stroke: #6e1f14; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.l6-side { fill: #a93323; stroke: #6e1f14; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.l6-letter { fill: #fff3d6; font-family: var(--display); font-weight: 700; }
+.l6-ghost polygon, .l6-first { fill: none; stroke: #111; stroke-width: 2.5; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.l6-ghost.hit polygon { stroke: #fff; stroke-width: 3; }
+.l6-first { stroke: var(--fg); }
+.l6-ray { fill: none; stroke: var(--muted); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.l6-pane { stroke: #6db3d8; stroke-width: 5; vector-effect: non-scaling-stroke; }
+.l6-mark { stroke: var(--fg); stroke-width: 5; vector-effect: non-scaling-stroke; }
+.l6-eye { fill: #fff; stroke: #333; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.l6-pupil { fill: #222; }
+.l6-sideview .l6-t { font-size: 4px; fill: var(--muted); }
+.l6-kitchen .l6-t { font-size: 1.7px; fill: var(--muted); }
+
+.l6-table, .l6-wood { fill: #9a6a43; }
+.l6-plate { fill: #f7f7f4; stroke: #8b8b86; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.l6-rim { fill: none; stroke: #c9c9c2; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.l6-cake { fill: #e8b563; }
+.l6-cake-in { fill: #c57d2e; }
+.l6-layer { fill: #dc9d45; stroke: #7a4a16; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.l6-syrup { fill: #7c3d0c; fill-opacity: 0.9; }
+.l6-butter { fill: #ffe36e; stroke: #b8901c; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.l6-fork { fill: none; stroke: #e4e7ea; stroke-linecap: round; }
+.l6-coin { fill: #cfd3d8; stroke: #555b62; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.l6-reed { fill: none; stroke: #7b828a; stroke-width: 0.22; stroke-dasharray: 0.12 0.16; }
+.l6-coin-in { fill: none; stroke: #7b828a; stroke-width: 0.1; }
+.l6-one { font: 700 1.3px var(--display); fill: #4a5058; }
+.l6-step { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.l6-cam { fill: var(--muted); }
