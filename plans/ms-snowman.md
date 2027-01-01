@@ -1,6 +1,6 @@
 # Ms. Snowman: the beginner track
 
-Status (2026-12-23): **ML is complete, and the user approved publishing it with only Ms. Snowman.** CV and LLM have lessons 1 to 3 built and are building 4 and 5; neither track is published. The user asked to continue both before giving feedback on lessons 1 to 3. The usual rule is that the user reviews each batch before the next one starts. ML lesson 03 is the style reference for all three courses: things the reader recognizes, a surprise they find by playing, few numbers in the text. Branches: `ml-dl`, `cv-course`, `llms`. Linear algebra is paused meanwhile.
+Status (2026-12-23): **ML is complete and live with only Ms. Snowman.** CV has lessons 1 to 7 built and checked, all with "Explain it out loud"; the user liked 1 to 5 and hasn't commented on the new section or on 6 and 7 yet. LLM has 1 to 5 built and checked, waiting for the user's review. Neither track is published. The user asked to continue both before giving feedback on lessons 1 to 3. The usual rule is that the user reviews each batch before the next one starts. ML lesson 03 is the style reference for all three courses: things the reader recognizes, a surprise they find by playing, few numbers in the text. Branches: `ml-dl`, `cv-course`, `llms`. Linear algebra is paused meanwhile.
 
 "Ms. Snowman" is the user's chosen name for the track. Use it as written. Don't explain it or build a backstory for it unless the user asks.
 
@@ -23,6 +23,7 @@ See "The Ms. Snowman reader" in AGENTS.md: a graduate from outside computer scie
 
 - 10 to 15 minutes per lesson, about 10 to 12 lessons for CV and LLM, 7 for ML. One question per lesson, asked in everyday words.
 - **Intuition is everything.** Play or picture first, then words. The reader should be able to retell the idea to a friend afterwards.
+- **"Explain it out loud"** (user's request, 2026-12-23): each lesson gives the reader a way to explain the idea by talking only, with no numbers and no screen. Four parts: Say it, Try it with them, If they ask, If they remember one thing. It replaces "Tell a friend". Being tried in CV 01 to 05 first; ML and LLM follow once the user likes it.
 - **No required code or formulas.** An optional, closed "Peek under the hood" fold may show a little of either. Skipping every fold must cost nothing.
 - **Every main analogy has a "Where the analogy breaks" note.** Simple must not mean false: a claim that the full lesson would contradict is a bug.
 - Every technical term gets a plain-words definition at first use. Few terms per lesson.
