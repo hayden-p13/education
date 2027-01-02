@@ -1,0 +1,104 @@
+.placeroom .widget { container-type: inline-size; }
+.placeroom .lead { margin-top: 0; }
+.placeroom .scripted, .placeroom .hint { color: var(--muted); font-size: 13px; }
+.placeroom .hint { margin: 4px 0 8px; }
+.placeroom .requests { flex-wrap: wrap; margin-bottom: 8px; }
+.placeroom .btn { min-height: 34px; }
+.placeroom .warnline { border-left: 3px solid var(--heat); background: var(--heat-soft); padding: 6px 10px; font-size: 14px; margin: 0 0 10px; }
+/* Wide: the angled view and its steps on the left, the plan and the options on the right.
+   Narrow: angled view, steps, options, plan, so that a step and its effect share one phone screen. */
+.placeroom .stage { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-areas: "angled plan" "steps plan" "steps opts"; grid-template-rows: auto auto 1fr; gap: 10px 14px; align-items: start; }
+.placeroom .angled { grid-area: angled; }
+.placeroom .stepper { grid-area: steps; min-width: 0; }
+.placeroom .options { grid-area: opts; min-width: 0; }
+.placeroom .view.top { grid-area: plan; }
+.placeroom .options .controls { flex-direction: column; align-items: flex-start; }
+.placeroom .requests .short { display: none; }
+.placeroom .view svg { display: block; width: 100%; height: auto; }
+.placeroom .room3d { touch-action: pan-y; cursor: ew-resize; user-select: none; background: var(--sunk); border: 1px solid var(--line); border-radius: 8px; }
+.placeroom .view .inp { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; margin-top: 4px; }
+.placeroom .view input[type="range"] { flex: 1; min-width: 90px; accent-color: var(--accent); }
+.placeroom .plan { position: relative; }
+
+.placeroom .floor { fill: var(--surface); stroke: var(--line-strong); }
+.placeroom .wall { stroke: var(--line-strong); fill: color-mix(in oklab, var(--line-strong) 16%, var(--surface)); }
+.placeroom .wall.sideX { fill: color-mix(in oklab, var(--line-strong) 28%, var(--surface)); }
+.placeroom .door { stroke: var(--ok); stroke-width: 6; fill: none; }
+.placeroom .t-bed { --c: var(--accent); }
+.placeroom .t-wood, .placeroom .t-desk { --c: var(--warn); }
+.placeroom .t-sofa { --c: var(--syn-type); }
+.placeroom .t-dark, .placeroom .t-monitor { --c: var(--fg); }
+.placeroom .t-light, .placeroom .t-lamp { --c: var(--muted); }
+.placeroom .t-new { --c: var(--heat); }
+.placeroom .face { stroke: color-mix(in oklab, var(--c) 75%, var(--fg)); stroke-width: 0.8; stroke-linejoin: round; }
+.placeroom .face.top { fill: color-mix(in oklab, var(--c) 34%, var(--surface)); }
+.placeroom .face.sideY { fill: color-mix(in oklab, var(--c) 52%, var(--surface)); }
+.placeroom .face.sideX { fill: color-mix(in oklab, var(--c) 68%, var(--surface)); }
+.placeroom .t-light .face.top { fill: color-mix(in oklab, var(--c) 10%, var(--surface)); }
+.placeroom .target .face { stroke: var(--heat); stroke-width: 2.4; }
+.placeroom .new.look-ghost .face { fill-opacity: 0.4; stroke: var(--heat); stroke-width: 1.4; }
+.placeroom .new.look-bad .face { fill: var(--heat); fill-opacity: 0.35; stroke: var(--heat); stroke-width: 1.6; stroke-dasharray: 5 3; }
+.placeroom .new.look-solid .face.top { fill: color-mix(in oklab, var(--c) 52%, var(--surface)); }
+.placeroom .outline { fill: none; stroke: var(--heat); stroke-width: 1.6; pointer-events: none; }
+.placeroom .outline.look-ghost, .placeroom .outline.look-bad { stroke-dasharray: 5 4; }
+.placeroom .outline.look-solid { stroke-opacity: 0.35; }
+.placeroom .label { paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
+
+.placeroom .foot { fill: color-mix(in oklab, var(--c) 30%, var(--surface)); stroke: var(--c); stroke-width: 2; }
+.placeroom .foot.new { fill: var(--heat); fill-opacity: 0.22; stroke: var(--heat); stroke-width: 3; }
+.placeroom .foot.new.look-ghost { stroke-dasharray: 9 6; }
+.placeroom .foot.new.look-bad { stroke-dasharray: 5 5; fill-opacity: 0.4; }
+.placeroom .path { fill: none; stroke: var(--ok); stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }
+.placeroom .noway path { stroke: var(--heat); stroke-width: 6; fill: none; }
+.placeroom .handle { position: absolute; transform: translate(-50%, -50%); min-width: 34px; min-height: 34px; padding: 0; background: transparent; border: 0; border-radius: 4px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.placeroom .handle:active { cursor: grabbing; }
+.placeroom .handle:focus-visible { box-shadow: var(--focus-ring); }
+
+.placeroom .chain { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; padding: 0; margin: 8px 0; }
+.placeroom .chain li { margin: 0; }
+.placeroom .chain button { font-family: var(--mono); font-size: 11.5px; padding: 6px 7px; min-height: 34px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); cursor: pointer; }
+.placeroom .chain button.done { background: var(--sunk); }
+.placeroom .chain button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.placeroom .panel { overflow-anchor: none; /* a check that wraps must not scroll the page under a drag */ border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; min-height: 172px; font-size: 14.5px; }
+.placeroom .panel p { margin: 4px 0 8px; }
+.placeroom .say { font-family: var(--display); font-size: 20px; font-weight: 600; }
+.placeroom .json { background: var(--code-bg); border-radius: 6px; padding: 8px 10px; font-family: var(--mono); font-size: 12.5px; overflow-x: auto; margin: 0 0 8px; }
+.placeroom .why { margin: 0; font-family: var(--mono); font-size: 12.5px; }
+.placeroom .why div { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); gap: 8px; padding: 2px 0; }
+.placeroom .why dt { color: var(--muted); }
+.placeroom .why dd { margin: 0; }
+.placeroom .checks { list-style: none; padding: 0; margin: 0; }
+.placeroom .checks li { padding: 4px 0; border-top: 1px solid var(--line); }
+.placeroom .checks .mark { display: inline-block; min-width: 4.6em; font-family: var(--mono); font-size: 12px; font-weight: 600; }
+.placeroom .checks .ok .mark { color: var(--ok); }
+.placeroom .checks .no .mark { color: var(--heat); }
+.placeroom .checks .detail { color: var(--muted); }
+.placeroom .checks .no .detail { color: var(--fg); }
+.placeroom .log { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 10px; font-size: 13.5px; }
+
+.placeroom .drop line { stroke: var(--heat); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.placeroom .drop circle { fill: var(--heat); }
+.placeroom .axes line, .placeroom .axes path { stroke: var(--muted); stroke-width: 2; fill: none; }
+.placeroom .through polygon { fill: var(--line-strong); fill-opacity: 0.35; stroke: var(--fg); stroke-width: 1.6; }
+.placeroom .leader { stroke: var(--muted); stroke-width: 1; }
+.placeroom .leader.hot { stroke: var(--heat); }
+.placeroom .gapcut { margin: 0 0 6px; max-width: 420px; }
+.placeroom .gapcut svg { display: block; width: 100%; height: auto; }
+.placeroom .gapcut figcaption { font-size: 13px; color: var(--muted); }
+.placeroom .cut-sofa { fill: color-mix(in oklab, var(--syn-type) 40%, var(--surface)); stroke: var(--syn-type); }
+.placeroom .cut-box { fill: none; stroke: var(--muted); stroke-dasharray: 4 4; }
+.placeroom .cut-sheet { stroke: var(--heat); stroke-width: 4; }
+.placeroom .cut-gap { stroke: var(--heat); stroke-width: 1.4; stroke-dasharray: 3 3; }
+
+/* Last, so that it wins over the rules above. */
+@container (max-width: 620px) {
+  .placeroom .stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "angled" "steps" "opts" "plan"; grid-template-rows: none; }
+  .placeroom .requests { flex-wrap: nowrap; }
+  .placeroom .requests .btn { flex: 1; }
+  .placeroom .requests .long { display: none; }
+  .placeroom .requests .short { display: inline; }
+  .placeroom .chain button:not(.on) .nm { display: none; }
+  /* tall enough for a failing check to wrap, so nothing below moves while you drag */
+  .placeroom .panel { padding: 8px 10px; font-size: 13.5px; min-height: 290px; }
+  .placeroom .checks .detail { font-size: 12.5px; }
+}
